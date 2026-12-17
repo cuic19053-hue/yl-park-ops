@@ -146,7 +146,7 @@ function banner(list) {
 function ticketPage() {
   const list=db.orders.filter(o=>o.day===day);
   const isTicket=page==='ticket',history=tab==='history';
-  const bar=isTicket?btn('ticketExport','导出表格','download','', '', !orders().length)+btn('import','导入票务','upload','primary'):
+  const bar=isTicket?btn('cashTrial','核对净到账','refund')+btn('ticketExport','导出表格','download','', '', !orders().length)+btn('import','导入票务','upload','primary'):
     btn('corrections','更正清单','refund','primary')+btn('verify','核验交接表','upload','outline')+btn('account','切换经办人','reset');
   const work=['work','跨日查单'];
   const tabBar=isTicket?tabs([['list','订单明细'],['group','渠道汇总'],['issues','问题行 '+allIssues().filter(pendingIssue).length],work,['refunds','退款登记']]):tabs([['pending','待复核 '+list.filter(o=>o.state==='pending').length],['approved','已复核'],['rejected','已退回'],['history','交接记录'],work]);
@@ -974,6 +974,11 @@ const actions={
  import:startImport,backImport:importInput,sample:fillSample,
  issue:showIssue,exportIssues,
  undated:()=>{state='undated';pg=1;render();},
+ cashTrial:()=>{
+   const {sales,same,before,count,future,undated}=P.settlementInput(db,day);
+   window.ylOpenTrial({sales,same,before,fee:'',paid:''},
+     day+' · 全部平台 '+count+' 笔原票款，按本机退款登记日拆分，忽略列表筛选。另有全库 '+undated+' 笔未归日、本日 '+future+' 笔售票日异常未计。请先按结算单校正日期和实收，再填净手续费及到账（分）。');
+ },
  exportRefunds:()=>{
    const {list}=refundView();
    P.requireThat(list.length,'当前筛选没有记录');

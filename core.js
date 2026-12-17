@@ -227,6 +227,19 @@ const Park = (() => {
     registered.sort((a,b)=>b.time.localeCompare(a.time)||b.version-a.version);
     return {registered,undated};
   }
+  // Use the original ticket amount, never net sales with the refunds already deducted.
+  function settlementInput(db,day){
+    requireThat(dateOf(day)===day,'请选择核对日期');
+    const {registered,undated}=refundJournal(db);
+    const original=summary(db.orders.filter(o=>o.day===day));
+    const rows=registered.filter(r=>r.time.slice(0,10)===day);
+    return {
+      sales:original.amount,count:original.count,
+      same:sum(rows.filter(r=>r.order.day===day),r=>r.amount),
+      before:sum(rows.filter(r=>r.order.day<day),r=>r.amount),
+      future:rows.filter(r=>r.order.day>day).length,undated:undated.length
+    };
+  }
   function refundRows(list){
     return [['口径','本机登记时间','来源平台','平台订单号','原售票日','退票张数','退款金额(元)','登记后版本','平台退款单号','经办人','差额证据批号及行','原单导入批号','来源文件','源行号','说明'],
       ...list.map(r=>{
@@ -726,7 +739,7 @@ const Park = (() => {
   }
   return {platforms,people,states,fields,templates,today,now,shift,dateOf,requireThat,integer,money,decimal,sum,csv,
     parseTable,guess,preview,importRows,summary,orderOf,refund,review,exportHead,ticketRow,groupRows,handover,handoverRows,
-    sheetIndex,inspectSheet,reuseRows,verifySheet,acknowledge,issueDetail,resolveIssue,workGroups,refundJournal,refundRows,
+    sheetIndex,inspectSheet,reuseRows,verifySheet,acknowledge,issueDetail,resolveIssue,workGroups,refundJournal,refundRows,settlementInput,
     life,itemOf,lotOf,receive,available,stockOf,planSale,uniqueKey,saleByKey,replaySale,sell,returnGoods,receiptRows,
     auditStock,traceRows,countLot,countZones,writeOff,shiftReport,shiftRows,sample,seed,sellable,inspectReturn,inspectionRows};
 })();
