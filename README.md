@@ -2,6 +2,18 @@
 
 [永联黑客松 · 19 项目录](https://github.com/cuic19053-hue/yonglian-ai-hackathon#projects) · [启动与演示](启动说明.md)
 
+## 演示视频
+
+**[▶ 观看演示 · 01:26](https://raw.githubusercontent.com/cuic19053-hue/yl-park-ops/main/media/demo.mp4)**　票款少了六十元，该查哪天？
+
+[![点击观看 13 票务与商品库存 的演示视频](media/cover.jpg)](https://raw.githubusercontent.com/cuic19053-hue/yl-park-ops/main/media/demo.mp4)
+
+00:00 核验退货　·　00:31 查票款流水　·　00:57 追跨期退款
+
+1080p · 中文合成旁白与字幕 · 合成业务样例　[视频文件](https://github.com/cuic19053-hue/yl-park-ops/blob/main/media/demo.mp4) · [SRT 字幕](media/demo.zh-CN.srt)
+
+## 动手试算
+
 **13 · 今天到账为什么少了一笔**　打开项目后按 Alt + T。暂时去掉跨期退款 6,000 分，再将原值填回。
 
 合成样例核对　漏掉跨期退款时看似少收 60 元，补回后账款相符。试算可导出并在本机复算，不改写业务单据。
